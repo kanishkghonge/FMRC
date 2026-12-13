@@ -56,7 +56,7 @@
 
                 <h3 class="mt-4">Membership Application process:</h3>
                 <p>The <a href="#apply" style="color: var(--primary);">online membership form</a> below should be filled and the degree certificates and MCI registration certificates should be submitted by email.</p>
-                <p>The application and the documents will be reviewed by the FMRC office. The selected applicants will be contacted over the phone and email and the payment details will be shared directly accordingly.</p>
+                <p>The membership fee is paid online while filling the form (UPI or NEFT / IMPS). The application and the documents will be reviewed by the FMRC office, and the applicants will be contacted over the phone and email.</p>
                 
                 <div class="contact-info mt-4">
                     <p>Email: contact@fetalmricommunity.org</p>
@@ -78,15 +78,25 @@
             <p class="section-subtitle">Membership is only for Radiologists and Radiology post-graduate students</p>
 
             <div class="card highlight-card reg-card">
+                <ol class="reg-progress" aria-label="Membership application progress">
+                    <li class="active" data-step-dot="1"><span>1</span> Your Details</li>
+                    <li data-step-dot="2"><span>2</span> Payment</li>
+                    <li data-step-dot="3"><span>3</span> Confirmed</li>
+                </ol>
+
                 <form id="memberForm" novalidate>
                     <!-- Splitforms reserved fields -->
                     <input type="hidden" name="access_key" id="sfAccessKey">
-                    <input type="hidden" name="subject" value="New Membership Request – FMRC">
+                    <input type="hidden" name="subject" value="New Membership Application (Paid) – FMRC">
                     <input type="hidden" name="from_name" value="FMRC Website – Membership">
                     <input type="hidden" name="form_type" value="Membership Request">
                     <input type="hidden" name="form_loaded_at" id="sfLoadedAt">
+                    <input type="hidden" name="amount_payable" id="amountPayable">
                     <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
+                    <!-- STEP 1 -->
+                    <fieldset class="reg-step active" data-step="1">
+                    <legend>Step 1 – Your Details</legend>
                     <div class="form-grid">
                         <div class="form-field">
                             <label for="m-name">Full Name *</label>
@@ -104,9 +114,9 @@
                             <label for="m-cat">Membership Category *</label>
                             <select id="m-cat" name="membership_category" required>
                                 <option value="">Select…</option>
-                                <option>Life Member – Rs 7,000</option>
-                                <option>Overseas Member – Rs 10,000</option>
-                                <option>Radiology Post-graduate Student (Provisional) – Rs 7,000</option>
+                                <option data-amount="7000">Life Member – Rs 7,000</option>
+                                <option data-amount="10000">Overseas Member – Rs 10,000</option>
+                                <option data-amount="7000">Radiology Post-graduate Student (Provisional) – Rs 7,000</option>
                             </select>
                         </div>
                         <div class="form-field">
@@ -146,16 +156,75 @@
                     </div>
                     <p class="form-error" role="alert"></p>
                     <div class="form-actions">
-                        <span style="color: var(--text-light); font-size: 0.95rem;">No payment now &mdash; payment details are shared after review.</span>
-                        <button type="submit" class="cta-button" id="memberSubmit">Submit Request</button>
+                        <span></span>
+                        <button type="button" class="cta-button" data-next>Continue to Payment &rarr;</button>
                     </div>
+                    </fieldset>
+
+                    <!-- STEP 2 -->
+                    <fieldset class="reg-step" data-step="2">
+                        <legend>Step 2 – Pay &amp; enter Transaction ID</legend>
+                        <div class="fee-row" style="grid-template-columns: 1fr;">
+                            <div class="fee-box active">
+                                <span class="mono">MEMBERSHIP FEE</span>
+                                <strong data-fee>—</strong>
+                                <small id="feeCat"></small>
+                            </div>
+                        </div>
+                        <div class="radio-row" role="radiogroup" aria-label="Payment method">
+                            <label class="radio-pill"><input type="radio" name="payment_method" value="UPI" checked> UPI</label>
+                            <label class="radio-pill"><input type="radio" name="payment_method" value="NEFT / IMPS"> NEFT / IMPS Bank Transfer</label>
+                        </div>
+                        <div class="pay-box" id="payUpi">
+                            <p style="margin-bottom: 10px;">Pay <strong data-fee>—</strong> using any UPI app (Google Pay, PhonePe, Paytm, BHIM…) to:</p>
+                            <p><span class="upi-id">9811135957m1@pnb</span> <button type="button" class="copy-btn" data-copy="9811135957m1@pnb">Copy</button></p>
+                            <p class="warn">After paying, open the receipt and copy the <strong>UPI Transaction ID / UTR</strong> (usually 12 digits). Your application will <strong>not</strong> be submitted without it.</p>
+                        </div>
+                        <div class="pay-box" id="payNeft" hidden>
+                            <p style="margin-bottom: 10px;">Transfer <strong data-fee>—</strong> by NEFT / IMPS to:</p>
+                            <ul class="custom-list">
+                                <li><strong>Name:</strong> Fetal MRI Community (FMRC)</li>
+                                <li><strong>Bank A/c No:</strong> 5076102100000585 <button type="button" class="copy-btn" data-copy="5076102100000585">Copy</button></li>
+                                <li><strong>IFSC Code:</strong> PUNB0507610 <button type="button" class="copy-btn" data-copy="PUNB0507610">Copy</button></li>
+                                <li><strong>Bank:</strong> Punjab National Bank, Apollo Hospital Branch, Sarita Vihar, New Delhi-110076</li>
+                            </ul>
+                            <p class="warn">After the transfer, enter the <strong>NEFT / IMPS UTR / reference number</strong> below. Your application will <strong>not</strong> be submitted without it.</p>
+                        </div>
+                        <div class="form-grid" style="margin-top: 24px;">
+                            <div class="form-field">
+                                <label for="m-txn" id="txnLabel">UPI Transaction ID / UTR *</label>
+                                <input id="m-txn" name="transaction_id" type="text" required autocomplete="off" placeholder="e.g. 412345678901" maxlength="35">
+                            </div>
+                            <div class="form-field">
+                                <label for="m-payer">Name / UPI ID / account used for payment</label>
+                                <input id="m-payer" name="payer_name" type="text" placeholder="If paid from someone else's account">
+                            </div>
+                            <div class="form-field">
+                                <label for="m-paid">Amount Paid (₹) *</label>
+                                <input id="m-paid" name="amount_paid" type="text" inputmode="numeric" required pattern="[0-9,]{3,7}" placeholder="e.g. 7000">
+                            </div>
+                            <div class="form-field">
+                                <label for="m-pdate">Date of Payment *</label>
+                                <input id="m-pdate" name="payment_date" type="date" required>
+                            </div>
+                            <div class="form-field full">
+                                <label class="check-row"><input type="checkbox" id="m-confirm" required> I confirm I have completed the payment and the transaction ID above is correct.</label>
+                            </div>
+                        </div>
+                        <p class="form-error" role="alert"></p>
+                        <div class="form-actions">
+                            <button type="button" class="cta-button outline" data-back>&larr; Back</button>
+                            <button type="submit" class="cta-button" id="memberSubmit">Complete Membership Application</button>
+                        </div>
+                    </fieldset>
                 </form>
 
                 <div class="reg-done" id="memberDone" hidden>
                     <div class="tick">&#10003;</div>
-                    <h3>Request received</h3>
+                    <h3>Application received</h3>
                     <p>Thank you, <strong id="memberDoneName"></strong>. Please email your degree and registration certificates to <strong>contact@fetalmricommunity.org</strong>.</p>
-                    <p style="color: var(--text-light); margin-top: 15px;">The FMRC office will review your application and contact you by phone and email with the payment details.</p>
+                    <ul class="custom-list reg-summary" id="memberSummary"></ul>
+                    <p style="color: var(--text-light); margin-top: 15px;">The FMRC office will verify your payment and documents and contact you by phone and email.</p>
                 </div>
             </div>
         </div>
@@ -177,24 +246,81 @@
 
         (function () {
             const form = document.getElementById('memberForm');
-            const errBox = form.querySelector('.form-error');
+            const steps = form.querySelectorAll('.reg-step');
+            const dots = document.querySelectorAll('[data-step-dot]');
+            const cat = document.getElementById('m-cat');
+            const txn = document.getElementById('m-txn');
+            const paid = document.getElementById('m-paid');
             document.getElementById('sfAccessKey').value = SPLITFORMS_ACCESS_KEY;
             document.getElementById('sfLoadedAt').value = Date.now();
+            document.getElementById('m-pdate').valueAsDate = new Date();
 
-            form.addEventListener('submit', async e => {
-                e.preventDefault();
+            paid.addEventListener('input', () => paid.dataset.touched = 1);
+            function syncFee() {
+                const fee = Number(cat.selectedOptions[0]?.dataset.amount || 0);
+                const feeText = fee ? '₹' + fee.toLocaleString('en-IN') : '—';
+                document.querySelectorAll('[data-fee]').forEach(el => el.textContent = feeText);
+                document.getElementById('feeCat').textContent = cat.value ? cat.value.split(' – ')[0] : 'Select a category in Step 1';
+                document.getElementById('amountPayable').value = fee ? feeText + ' (' + cat.value.split(' – ')[0] + ')' : '';
+                if (fee && !paid.dataset.touched) paid.value = fee;
+            }
+            cat.addEventListener('change', syncFee);
+            syncFee();
+
+            form.querySelectorAll('[name=payment_method]').forEach(r => r.addEventListener('change', () => {
+                const neft = form.payment_method.value !== 'UPI';
+                document.getElementById('payUpi').hidden = neft;
+                document.getElementById('payNeft').hidden = !neft;
+                document.getElementById('txnLabel').textContent = neft ? 'NEFT / IMPS UTR / Reference No. *' : 'UPI Transaction ID / UTR *';
+                txn.placeholder = neft ? 'e.g. PUNBN12345678901' : 'e.g. 412345678901';
+            }));
+
+            function show(n) {
+                steps.forEach(s => s.classList.toggle('active', s.dataset.step == n));
+                dots.forEach(d => {
+                    d.classList.toggle('active', d.dataset.stepDot == n);
+                    d.classList.toggle('done', d.dataset.stepDot < n);
+                });
+                document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function validate(stepEl) {
+                const errBox = stepEl.querySelector('.form-error');
                 let firstBad = null;
-                form.querySelectorAll('input, select').forEach(el => {
+                stepEl.querySelectorAll('input, select').forEach(el => {
                     el.classList.remove('invalid');
-                    if (el.type === 'hidden' || el.name === 'botcheck') return;
+                    if (el.type === 'hidden' || el.name === 'botcheck' || el.closest('[hidden]')) return;
                     if (!el.checkValidity()) { el.classList.add('invalid'); firstBad = firstBad || el; }
                 });
                 if (firstBad) {
                     errBox.textContent = 'Please fill in all required fields correctly.';
                     firstBad.focus();
-                    return;
+                    return false;
                 }
                 errBox.textContent = '';
+                return true;
+            }
+
+            form.querySelector('[data-next]').addEventListener('click', () => { if (validate(steps[0])) show(2); });
+            form.querySelector('[data-back]').addEventListener('click', () => show(1));
+
+            form.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', () => {
+                navigator.clipboard.writeText(btn.dataset.copy).then(() => { btn.textContent = 'Copied'; });
+            }));
+
+            txn.addEventListener('input', () => { txn.value = txn.value.replace(/\s+/g, '').toUpperCase(); });
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                const step2 = steps[1];
+                const errBox = step2.querySelector('.form-error');
+                if (!validate(step2)) return;
+                if (!/^[A-Z0-9]{8,35}$/.test(txn.value)) {
+                    txn.classList.add('invalid');
+                    errBox.textContent = 'Please enter a valid Transaction ID / UTR (letters and numbers only).';
+                    txn.focus();
+                    return;
+                }
                 const btn = document.getElementById('memberSubmit');
                 btn.disabled = true;
                 btn.textContent = 'Submitting…';
@@ -207,8 +333,22 @@
                     const data = await res.json().catch(() => ({}));
                     if (res.ok && data.success) {
                         document.getElementById('memberDoneName').textContent = form.full_name.value;
+                        const rows = [
+                            ['Category', cat.value],
+                            ['Payment', form.payment_method.value + ' – ₹' + paid.value],
+                            ['Transaction ID', txn.value]
+                        ];
+                        const ul = document.getElementById('memberSummary');
+                        rows.forEach(([k, v]) => {
+                            const li = document.createElement('li');
+                            const b = document.createElement('strong');
+                            b.textContent = k + ': ';
+                            li.append(b, v);
+                            ul.append(li);
+                        });
                         form.hidden = true;
                         document.getElementById('memberDone').hidden = false;
+                        dots.forEach(d => { d.classList.toggle('active', d.dataset.stepDot == 3); d.classList.toggle('done', d.dataset.stepDot < 3); });
                         document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
                         return;
                     } else if (res.status === 429) {
@@ -220,7 +360,7 @@
                     errBox.textContent = 'Network error. Please check your connection and try again.';
                 }
                 btn.disabled = false;
-                btn.textContent = 'Submit Request';
+                btn.textContent = 'Complete Membership Application';
             });
         })();
     </script>
