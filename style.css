@@ -665,3 +665,25 @@ a:hover { color: var(--white); text-shadow: 0 0 8px var(--primary); }
 .member-note strong { color: var(--accent); }
 .member-note a { color: var(--primary); }
 .fee-box s { font-size: 1.1rem; color: var(--text-light); margin-right: 6px; }
+
+/* "Not updated yet" items */
+.pending-list li { color: var(--text-light); }
+.pending-tag { margin-left: 8px; font-size: 0.7rem; padding: 2px 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); vertical-align: middle; }
+.pending-note { margin-top: 10px; color: var(--text-main); }
+.pending-note a { color: #25d366; font-weight: 600; }
+
+/* WhatsApp floating button */
+.wa-float {
+    position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px; border-radius: 999px;
+    background: #25d366; color: #fff; text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    transition: var(--transition);
+}
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(37, 211, 102, 0.55); }
+.wa-label { font-weight: 600; font-size: 0.95rem; padding-right: 6px; white-space: nowrap; }
+@media (max-width: 768px) {
+    .wa-float { right: 14px; bottom: 14px; }
+    .wa-label { display: none; }
+}
