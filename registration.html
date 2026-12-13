@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registration - FMRC Course</title>
+    <link rel="icon" type="image/png" href="photos/final%20logo-Photoroom.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,67 +22,174 @@
                     <li><a href="course.html" class="active">Course</a></li>
                     <li><a href="membership.html">Membership</a></li>
                     <li><a href="board.html">Board</a></li>
-                    <li><a href="delrad.html">DelRad</a></li>
-                    <li><a href="travel-grants.html">Grants</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <section class="section bg-light" style="min-height: 80vh;">
-        <div class="container" style="max-width: 800px;">
+    <section class="section bg-light" id="register" style="min-height: 80vh;">
+        <div class="container" style="max-width: 880px;">
             <h2>Course Registration</h2>
-            <p class="section-subtitle">Secure your seat for the 4th Fetal MRI 'hands-on' Course</p>
-            
-            <div class="card highlight-card" style="padding: 40px;">
-                <div class="steps-container" style="margin-top: 0;">
-                    <div class="step" style="margin-bottom: 40px;">
-                        <div class="step-number" style="width: 50px; height: 50px; font-size: 24px;">1</div>
-                        <div class="step-content">
-                            <h3 style="color: var(--primary-color); font-size: 24px; margin-bottom: 10px;">Pay the amount specified</h3>
-                            <p style="font-size: 1.1rem; color: #555;">Complete your payment using either UPI or NEFT with the details provided below:</p>
-                            
-                            <div class="payment-methods" style="margin-top: 20px;">
-                                <h4 style="margin-bottom: 10px;">Option 1 (UPI)</h4>
-                                <p style="font-size: 1.2rem; font-family: monospace; background: rgba(255,255,255,0.05); padding: 10px; display: inline-block; border-radius: 4px;">9811135957m1@pnb</p>
-                                
-                                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
-                                
-                                <h4 style="margin-bottom: 10px;">Option 2 (NEFT Bank Transfer)</h4>
-                                <ul class="custom-list">
-                                    <li><strong>Name:</strong> Fetal MRI Community (FMRC)</li>
-                                    <li><strong>Bank A/c No:</strong> 5076102100000585</li>
-                                    <li><strong>IFSC Code:</strong> PUNB0507610</li>
-                                    <li><strong>Bank:</strong> Punjab National Bank</li>
-                                    <li><strong>Branch:</strong> Apollo Hospital Branch, Sarita Vihar, New Delhi- 110076 (INDIA)</li>
-                                </ul>
+            <p class="section-subtitle">5th Fetal MRI 'hands-on' Course &bull; 24th &amp; 25th April 2027 &bull; KMCH, Coimbatore</p>
+
+            <div class="card highlight-card reg-card">
+                <ol class="reg-progress" aria-label="Registration progress">
+                    <li class="active" data-step-dot="1"><span>1</span> Your Details</li>
+                    <li data-step-dot="2"><span>2</span> Payment</li>
+                    <li data-step-dot="3"><span>3</span> Confirmed</li>
+                </ol>
+
+                <form id="regForm" novalidate>
+                    <!-- Splitforms reserved fields -->
+                    <input type="hidden" name="access_key" id="sfAccessKey">
+                    <input type="hidden" name="subject" value="New Registration – FMRC 5th Fetal MRI Course (24-25 Apr 2027)">
+                    <input type="hidden" name="from_name" value="FMRC Website">
+                    <input type="hidden" name="course" value="5th Fetal MRI 'hands-on' Course – 24th & 25th April 2027 – KMCH, Coimbatore">
+                    <input type="hidden" name="form_loaded_at" id="sfLoadedAt">
+                    <input type="hidden" name="amount_payable" id="amountPayable" value="₹20,000 (online registration)">
+                    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+                    <!-- STEP 1 -->
+                    <fieldset class="reg-step active" data-step="1">
+                        <legend>Step 1 – Your Details</legend>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="f-name">Full Name (as on certificate) *</label>
+                                <input id="f-name" name="full_name" type="text" required placeholder="Dr. Firstname Lastname">
+                            </div>
+                            <div class="form-field">
+                                <label for="f-email">Email *</label>
+                                <input id="f-email" name="email" type="email" required placeholder="you@example.com">
+                            </div>
+                            <div class="form-field">
+                                <label for="f-mobile">Mobile (WhatsApp) *</label>
+                                <input id="f-mobile" name="mobile" type="tel" required pattern="[+0-9\s\-]{10,15}" placeholder="10-digit mobile number">
+                            </div>
+                            <div class="form-field">
+                                <label for="f-role">Designation *</label>
+                                <select id="f-role" name="designation" required>
+                                    <option value="">Select…</option>
+                                    <option>Consultant Radiologist</option>
+                                    <option>Radiology Resident / Fellow</option>
+                                    <option>Obstetrician / Fetal Medicine Specialist</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="f-inst">Institution / Hospital *</label>
+                                <input id="f-inst" name="institution" type="text" required placeholder="Name of your institute">
+                            </div>
+                            <div class="form-field">
+                                <label for="f-city">City *</label>
+                                <input id="f-city" name="city" type="text" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="f-state">State *</label>
+                                <input id="f-state" name="state" type="text" required>
+                            </div>
+                            <div class="form-field full member-note">
+                                <strong>FMRC members get 10% off</strong> the online registration fee &mdash; ₹18,000 instead of ₹20,000. Not a member yet? <a href="membership.html#apply">Apply for membership</a>.
+                            </div>
+                            <div class="form-field">
+                                <label for="f-member">FMRC Member? *</label>
+                                <select id="f-member" name="fmrc_member" required>
+                                    <option value="">Select…</option>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </div>
+                            <div class="form-field" id="memberNoField" hidden>
+                                <label for="f-memberno">FMRC Membership Number *</label>
+                                <input id="f-memberno" name="membership_number" type="text" placeholder="Your FMRC membership no.">
                             </div>
                         </div>
-                    </div>
-                    
-                    <div class="step">
-                        <div class="step-number" style="width: 50px; height: 50px; font-size: 24px;">2</div>
-                        <div class="step-content">
-                            <h3 style="color: var(--primary); font-size: 24px; margin-bottom: 10px;">Fill the form</h3>
-                            <div style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--accent); padding: 15px; margin-bottom: 20px;">
-                                <p style="color: var(--accent); font-weight: bold; font-family: 'Space Mono', monospace; text-transform: uppercase;">! IMPORTANT</p>
-                                <p style="color: var(--text-main); margin-top: 5px;">Make sure you fill the form linked below <strong style="color: var(--accent);">upon completion of payment</strong>, in order to successfully complete the registration for the course.</p>
-                            </div>
-                            
-                            <a href="https://forms.gle/GX2w6Hwcbrc9X1UQA" target="_blank" class="cta-button" style="font-size: 1.2rem; padding: 12px 30px;">Open Registration Form &rarr;</a>
+                        <p class="form-error" role="alert"></p>
+                        <div class="form-actions">
+                            <span></span>
+                            <button type="button" class="cta-button" data-next>Continue to Payment &rarr;</button>
                         </div>
-                    </div>
+                    </fieldset>
+
+                    <!-- STEP 2 -->
+                    <fieldset class="reg-step" data-step="2">
+                        <legend>Step 2 – Pay &amp; enter Transaction ID</legend>
+                        <div class="fee-row">
+                            <div class="fee-box active">
+                                <span class="mono">ONLINE REGISTRATION</span>
+                                <strong><s id="feeOld" hidden>₹20,000</s> <span data-fee>₹20,000</span></strong>
+                                <small id="feeNote">Pay now on this page</small>
+                            </div>
+                            <div class="fee-box">
+                                <span class="mono">SPOT REGISTRATION</span>
+                                <strong>₹25,000</strong>
+                                <small>At the venue, subject to seat availability</small>
+                            </div>
+                        </div>
+                        <div class="radio-row" role="radiogroup" aria-label="Payment method">
+                            <label class="radio-pill"><input type="radio" name="payment_method" value="UPI" checked> UPI</label>
+                            <label class="radio-pill"><input type="radio" name="payment_method" value="NEFT / IMPS"> NEFT / IMPS Bank Transfer</label>
+                        </div>
+                        <div class="pay-box" id="payUpi">
+                            <p style="margin-bottom: 10px;">Pay <strong data-fee>₹20,000</strong> using any UPI app (Google Pay, PhonePe, Paytm, BHIM…) to:</p>
+                            <p><span class="upi-id" id="upiId">9811135957m1@pnb</span> <button type="button" class="copy-btn" data-copy="9811135957m1@pnb">Copy</button></p>
+                            <p class="warn">After paying, open the receipt and copy the <strong>UPI Transaction ID / UTR</strong> (usually 12 digits). Your registration will <strong>not</strong> be submitted without it.</p>
+                        </div>
+                        <div class="pay-box" id="payNeft" hidden>
+                            <p style="margin-bottom: 10px;">Transfer <strong data-fee>₹20,000</strong> by NEFT / IMPS to:</p>
+                            <ul class="custom-list">
+                                <li><strong>Name:</strong> Fetal MRI Community (FMRC)</li>
+                                <li><strong>Bank A/c No:</strong> 5076102100000585 <button type="button" class="copy-btn" data-copy="5076102100000585">Copy</button></li>
+                                <li><strong>IFSC Code:</strong> PUNB0507610 <button type="button" class="copy-btn" data-copy="PUNB0507610">Copy</button></li>
+                                <li><strong>Bank:</strong> Punjab National Bank, Apollo Hospital Branch, Sarita Vihar, New Delhi-110076</li>
+                            </ul>
+                            <p class="warn">After the transfer, enter the <strong>NEFT / IMPS UTR / reference number</strong> below. Your registration will <strong>not</strong> be submitted without it.</p>
+                        </div>
+                        <div class="form-grid" style="margin-top: 24px;">
+                            <div class="form-field">
+                                <label for="f-txn" id="txnLabel">UPI Transaction ID / UTR *</label>
+                                <input id="f-txn" name="transaction_id" type="text" required autocomplete="off" placeholder="e.g. 412345678901" maxlength="35">
+                            </div>
+                            <div class="form-field">
+                                <label for="f-payer">Name / UPI ID / account used for payment</label>
+                                <input id="f-payer" name="payer_name" type="text" placeholder="If paid from someone else's account">
+                            </div>
+                            <div class="form-field">
+                                <label for="f-paid">Amount Paid (₹) *</label>
+                                <input id="f-paid" name="amount_paid" type="text" inputmode="numeric" required pattern="[0-9,]{3,7}" value="20000" placeholder="e.g. 20000">
+                            </div>
+                            <div class="form-field">
+                                <label for="f-pdate">Date of Payment *</label>
+                                <input id="f-pdate" name="payment_date" type="date" required>
+                            </div>
+                            <div class="form-field full">
+                                <label class="check-row"><input type="checkbox" id="f-confirm" required> I confirm I have completed the payment and the transaction ID above is correct.</label>
+                            </div>
+                        </div>
+                        <p class="form-error" role="alert"></p>
+                        <div class="form-actions">
+                            <button type="button" class="cta-button outline" data-back>&larr; Back</button>
+                            <button type="submit" class="cta-button" id="submitBtn">Complete Registration</button>
+                        </div>
+                    </fieldset>
+                </form>
+
+                <!-- STEP 3 -->
+                <div class="reg-done" id="regDone" hidden>
+                    <div class="tick">&#10003;</div>
+                    <h3>Registration received</h3>
+                    <p>Thank you, <strong id="doneName"></strong>. Your details and payment reference have been sent to the FMRC team.</p>
+                    <ul class="custom-list reg-summary" id="doneSummary"></ul>
+                    <p style="color: var(--text-light); margin-top: 20px;">Upon verification of your payment, you will receive an acknowledgement email within a week.</p>
                 </div>
-                
-                <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee;">
-                    <p style="color: #666; font-style: italic;">Upon successful verification of your payment, You will receive an acknowledgement email within a week.</p>
-                    <p style="color: #666; margin-top: 10px;">In case of any assistance or query, feel free to reach out to:<br>📞 <strong>+91-11-71792065, +91-9811135957</strong> <br>✉ <strong>contact@fetalmricommunity.org</strong></p>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--card-border);">
+                    <p style="color: var(--text-light);">In case of any assistance or query, feel free to reach out to:<br>📞 <strong>+91-11-71792065, +91-9811135957</strong> <br>✉ <strong>contact@fetalmricommunity.org</strong></p>
                 </div>
             </div>
-            
+
             <div class="text-center mt-4">
-                <a href="course.html" style="color: var(--primary-color); text-decoration: none; font-weight: bold;">&larr; Back to Course Details</a>
+                <a href="course.html" style="color: var(--primary); text-decoration: none; font-weight: bold;">&larr; Back to Course Details</a>
             </div>
         </div>
     </section>
@@ -96,5 +204,137 @@
         </div>
     </footer>
 
+    <script>
+        // Splitforms access key (FMRC – public by design, it only lets this form submit).
+        const SPLITFORMS_ACCESS_KEY = 'c306fb6cd3e24c33b699b1845b8e5da3';
+
+        (function () {
+            const form = document.getElementById('regForm');
+            const steps = form.querySelectorAll('.reg-step');
+            const dots = document.querySelectorAll('[data-step-dot]');
+            const txn = document.getElementById('f-txn');
+            document.getElementById('sfAccessKey').value = SPLITFORMS_ACCESS_KEY;
+            document.getElementById('sfLoadedAt').value = Date.now();
+            document.getElementById('f-pdate').valueAsDate = new Date();
+
+            // FMRC members: ask for membership number and apply 10% discount
+            const member = document.getElementById('f-member');
+            const memberNo = document.getElementById('f-memberno');
+            const paid = document.getElementById('f-paid');
+            paid.addEventListener('input', () => paid.dataset.touched = 1);
+            function syncMember() {
+                const isMember = member.value === 'Yes';
+                document.getElementById('memberNoField').hidden = !isMember;
+                memberNo.required = isMember;
+                const fee = isMember ? 18000 : 20000;
+                const feeText = '₹' + fee.toLocaleString('en-IN');
+                document.querySelectorAll('[data-fee]').forEach(el => el.textContent = feeText);
+                document.getElementById('feeOld').hidden = !isMember;
+                document.getElementById('feeNote').textContent = isMember ? 'FMRC member – 10% discount applied' : 'Pay now on this page';
+                document.getElementById('amountPayable').value = feeText + (isMember ? ' (online, FMRC member 10% discount)' : ' (online registration)');
+                if (!paid.dataset.touched) paid.value = fee;
+            }
+            member.addEventListener('change', syncMember);
+            syncMember();
+
+            form.querySelectorAll('[name=payment_method]').forEach(r => r.addEventListener('change', () => {
+                const neft = form.payment_method.value !== 'UPI';
+                document.getElementById('payUpi').hidden = neft;
+                document.getElementById('payNeft').hidden = !neft;
+                document.getElementById('txnLabel').textContent = neft ? 'NEFT / IMPS UTR / Reference No. *' : 'UPI Transaction ID / UTR *';
+                txn.placeholder = neft ? 'e.g. PUNBN12345678901' : 'e.g. 412345678901';
+            }));
+
+            function show(n) {
+                steps.forEach(s => s.classList.toggle('active', s.dataset.step == n));
+                dots.forEach(d => {
+                    d.classList.toggle('active', d.dataset.stepDot == n);
+                    d.classList.toggle('done', d.dataset.stepDot < n);
+                });
+                document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function validate(stepEl) {
+                const errBox = stepEl.querySelector('.form-error');
+                let firstBad = null;
+                stepEl.querySelectorAll('input, select').forEach(el => {
+                    el.classList.remove('invalid');
+                    if (el.type === 'hidden' || el.name === 'botcheck' || el.closest('[hidden]')) return;
+                    if (!el.checkValidity()) { el.classList.add('invalid'); firstBad = firstBad || el; }
+                });
+                if (firstBad) {
+                    errBox.textContent = 'Please fill in all required fields correctly.';
+                    firstBad.focus();
+                    return false;
+                }
+                errBox.textContent = '';
+                return true;
+            }
+
+            form.querySelector('[data-next]').addEventListener('click', () => { if (validate(steps[0])) show(2); });
+            form.querySelector('[data-back]').addEventListener('click', () => show(1));
+
+            form.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', () => {
+                navigator.clipboard.writeText(btn.dataset.copy).then(() => { btn.textContent = 'Copied'; });
+            }));
+
+            txn.addEventListener('input', () => { txn.value = txn.value.replace(/\s+/g, '').toUpperCase(); });
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                const step2 = steps[1];
+                const errBox = step2.querySelector('.form-error');
+                if (!validate(step2)) return;
+                if (!/^[A-Z0-9]{8,35}$/.test(txn.value)) {
+                    txn.classList.add('invalid');
+                    errBox.textContent = 'Please enter a valid Transaction ID / UTR (letters and numbers only).';
+                    txn.focus();
+                    return;
+                }
+                const btn = document.getElementById('submitBtn');
+                btn.disabled = true;
+                btn.textContent = 'Submitting…';
+                try {
+                    const res = await fetch('https://splitforms.com/api/submit', {
+                        method: 'POST',
+                        headers: { Accept: 'application/json' },
+                        body: new FormData(form)
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.success) {
+                        document.getElementById('doneName').textContent = form.full_name.value;
+                        const rows = [
+                            ['Email', form.email.value],
+                            ...(member.value === 'Yes' ? [['FMRC Membership No.', memberNo.value]] : []),
+                            ['Mobile', form.mobile.value],
+                            ['Payment', form.payment_method.value + ' – ₹' + form.amount_paid.value],
+                            ['Transaction ID', txn.value]
+                        ];
+                        const ul = document.getElementById('doneSummary');
+                        rows.forEach(([k, v]) => {
+                            const li = document.createElement('li');
+                            const b = document.createElement('strong');
+                            b.textContent = k + ': ';
+                            li.append(b, v);
+                            ul.append(li);
+                        });
+                        form.hidden = true;
+                        document.getElementById('regDone').hidden = false;
+                        dots.forEach(d => { d.classList.toggle('active', d.dataset.stepDot == 3); d.classList.toggle('done', d.dataset.stepDot < 3); });
+                        document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+                        return;
+                    } else if (res.status === 429) {
+                        errBox.textContent = 'Too many attempts. Please wait a minute and try again.';
+                    } else {
+                        errBox.textContent = (data.message || 'Submission failed.') + ' Please try again or contact us at +91-9811135957.';
+                    }
+                } catch (err) {
+                    errBox.textContent = 'Network error. Please check your connection and try again.';
+                }
+                btn.disabled = false;
+                btn.textContent = 'Complete Registration';
+            });
+        })();
+    </script>
 </body>
 </html>
