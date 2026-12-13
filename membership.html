@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Membership - FMRC</title>
+    <link rel="icon" type="image/png" href="photos/final%20logo-Photoroom.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,8 +22,6 @@
                     <li><a href="course.html">Course</a></li>
                     <li><a href="membership.html" class="active">Membership</a></li>
                     <li><a href="board.html">Board</a></li>
-                    <li><a href="delrad.html">DelRad</a></li>
-                    <li><a href="travel-grants.html">Grants</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
@@ -56,7 +55,7 @@
                 </ul>
 
                 <h3 class="mt-4">Membership Application process:</h3>
-                <p>The online membership form should be filled and the degree certificates and MCI registration certificates should be submitted by email.</p>
+                <p>The <a href="#apply" style="color: var(--primary);">online membership form</a> below should be filled and the degree certificates and MCI registration certificates should be submitted by email.</p>
                 <p>The application and the documents will be reviewed by the FMRC office. The selected applicants will be contacted over the phone and email and the payment details will be shared directly accordingly.</p>
                 
                 <div class="contact-info mt-4">
@@ -67,7 +66,96 @@
                 </div>
                 
                 <div class="mt-4">
-                    <a href="https://forms.gle/rQKf5GZdgdzbKeHo9" target="_blank" class="cta-button outline">Become a Member Form</a>
+                    <a href="#apply" class="cta-button">Apply for Membership &darr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light" id="apply">
+        <div class="container" style="max-width: 880px;">
+            <h2>Membership Request Form</h2>
+            <p class="section-subtitle">Membership is only for Radiologists and Radiology post-graduate students</p>
+
+            <div class="card highlight-card reg-card">
+                <form id="memberForm" novalidate>
+                    <!-- Splitforms reserved fields -->
+                    <input type="hidden" name="access_key" id="sfAccessKey">
+                    <input type="hidden" name="subject" value="New Membership Request – FMRC">
+                    <input type="hidden" name="from_name" value="FMRC Website – Membership">
+                    <input type="hidden" name="form_type" value="Membership Request">
+                    <input type="hidden" name="form_loaded_at" id="sfLoadedAt">
+                    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="m-name">Full Name *</label>
+                            <input id="m-name" name="full_name" type="text" required placeholder="Dr. Firstname Lastname">
+                        </div>
+                        <div class="form-field">
+                            <label for="m-email">Email *</label>
+                            <input id="m-email" name="email" type="email" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-field">
+                            <label for="m-mobile">Mobile (WhatsApp) *</label>
+                            <input id="m-mobile" name="mobile" type="tel" required pattern="[+0-9\s\-]{10,15}" placeholder="10-digit mobile number">
+                        </div>
+                        <div class="form-field">
+                            <label for="m-cat">Membership Category *</label>
+                            <select id="m-cat" name="membership_category" required>
+                                <option value="">Select…</option>
+                                <option>Life Member – Rs 7,000</option>
+                                <option>Overseas Member – Rs 10,000</option>
+                                <option>Radiology Post-graduate Student (Provisional) – Rs 7,000</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="m-qual">Qualification *</label>
+                            <select id="m-qual" name="qualification" required>
+                                <option value="">Select…</option>
+                                <option>MD Radiology / Radio-diagnosis</option>
+                                <option>DNB Radiology / Radio-diagnosis</option>
+                                <option>DMRD</option>
+                                <option>Pursuing MD / DNB / DMRD</option>
+                                <option>Other (overseas)</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="m-reg">Medical Council Registration No. *</label>
+                            <input id="m-reg" name="medical_registration_no" type="text" required placeholder="NMC / State council no.">
+                        </div>
+                        <div class="form-field">
+                            <label for="m-desig">Current Designation *</label>
+                            <input id="m-desig" name="designation" type="text" required placeholder="e.g. Consultant Radiologist">
+                        </div>
+                        <div class="form-field">
+                            <label for="m-inst">Institution / Hospital *</label>
+                            <input id="m-inst" name="institution" type="text" required placeholder="Name of your institute">
+                        </div>
+                        <div class="form-field">
+                            <label for="m-city">City *</label>
+                            <input id="m-city" name="city" type="text" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="m-state">State / Country *</label>
+                            <input id="m-state" name="state_country" type="text" required>
+                        </div>
+                        <div class="form-field full">
+                            <label class="check-row"><input type="checkbox" id="m-docs" required> I will email my degree certificate and medical council registration certificate to contact@fetalmricommunity.org.</label>
+                        </div>
+                    </div>
+                    <p class="form-error" role="alert"></p>
+                    <div class="form-actions">
+                        <span style="color: var(--text-light); font-size: 0.95rem;">No payment now &mdash; payment details are shared after review.</span>
+                        <button type="submit" class="cta-button" id="memberSubmit">Submit Request</button>
+                    </div>
+                </form>
+
+                <div class="reg-done" id="memberDone" hidden>
+                    <div class="tick">&#10003;</div>
+                    <h3>Request received</h3>
+                    <p>Thank you, <strong id="memberDoneName"></strong>. Please email your degree and registration certificates to <strong>contact@fetalmricommunity.org</strong>.</p>
+                    <p style="color: var(--text-light); margin-top: 15px;">The FMRC office will review your application and contact you by phone and email with the payment details.</p>
                 </div>
             </div>
         </div>
@@ -83,5 +171,58 @@
         </div>
     </footer>
 
+    <script>
+        // Splitforms access key (FMRC – public by design, it only lets this form submit).
+        const SPLITFORMS_ACCESS_KEY = 'c306fb6cd3e24c33b699b1845b8e5da3';
+
+        (function () {
+            const form = document.getElementById('memberForm');
+            const errBox = form.querySelector('.form-error');
+            document.getElementById('sfAccessKey').value = SPLITFORMS_ACCESS_KEY;
+            document.getElementById('sfLoadedAt').value = Date.now();
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                let firstBad = null;
+                form.querySelectorAll('input, select').forEach(el => {
+                    el.classList.remove('invalid');
+                    if (el.type === 'hidden' || el.name === 'botcheck') return;
+                    if (!el.checkValidity()) { el.classList.add('invalid'); firstBad = firstBad || el; }
+                });
+                if (firstBad) {
+                    errBox.textContent = 'Please fill in all required fields correctly.';
+                    firstBad.focus();
+                    return;
+                }
+                errBox.textContent = '';
+                const btn = document.getElementById('memberSubmit');
+                btn.disabled = true;
+                btn.textContent = 'Submitting…';
+                try {
+                    const res = await fetch('https://splitforms.com/api/submit', {
+                        method: 'POST',
+                        headers: { Accept: 'application/json' },
+                        body: new FormData(form)
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.success) {
+                        document.getElementById('memberDoneName').textContent = form.full_name.value;
+                        form.hidden = true;
+                        document.getElementById('memberDone').hidden = false;
+                        document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+                        return;
+                    } else if (res.status === 429) {
+                        errBox.textContent = 'Too many attempts. Please wait a minute and try again.';
+                    } else {
+                        errBox.textContent = (data.message || 'Submission failed.') + ' Please try again or contact us at +91-9811135957.';
+                    }
+                } catch (err) {
+                    errBox.textContent = 'Network error. Please check your connection and try again.';
+                }
+                btn.disabled = false;
+                btn.textContent = 'Submit Request';
+            });
+        })();
+    </script>
 </body>
 </html>
